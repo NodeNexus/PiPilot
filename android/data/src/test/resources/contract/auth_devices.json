@@ -1,0 +1,23 @@
+{
+  "ok": true,
+  "data": [
+    {
+      "id": "2c2448ed-bb5c-4eaf-a61d-272f49f5add6",
+      "name": "test-owner",
+      "platform": "android",
+      "role": "owner",
+      "created_at": 1796489574656,
+      "last_seen_at": 1796489574656,
+      "revoked_at": null
+    },
+    {
+      "id": "8d2f16e7-be4b-4f9e-81c9-ccb7790702bf",
+      "name": "Pixel 9",
+      "platform": "android",
+      "role": "operator",
+      "created_at": 1796489574667,
+      "last_seen_at": 1796489574667,
+      "revoked_at": null
+    }
+  ]
+}

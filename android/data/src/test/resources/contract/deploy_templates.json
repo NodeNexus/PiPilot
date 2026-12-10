@@ -1,0 +1,446 @@
+{
+  "ok": true,
+  "data": [
+    {
+      "key": "minecraft-java",
+      "name": "Minecraft Java Edition server",
+      "description": "Vanilla Minecraft Java server with persistent world, automatic restarts and optional daily backups.",
+      "engines": [
+        "docker",
+        "native"
+      ],
+      "category": "games",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "name": {
+            "default": "minecraft",
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{1,30}$"
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32,
+            "description": "Exact Minecraft version id, e.g. \"1.21.4\", or \"latest-release\" (resolved and shown before approval)"
+          },
+          "acceptEula": {
+            "type": "boolean",
+            "const": true
+          },
+          "memoryMb": {
+            "default": 2048,
+            "type": "integer",
+            "minimum": 1024,
+            "maximum": 6144
+          },
+          "port": {
+            "default": 25565,
+            "type": "integer",
+            "minimum": 1024,
+            "maximum": 65535
+          },
+          "maxPlayers": {
+            "default": 10,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "exposure": {
+            "default": "lan",
+            "type": "string",
+            "enum": [
+              "lan",
+              "localhost"
+            ]
+          },
+          "backup": {
+            "default": "daily",
+            "type": "string",
+            "enum": [
+              "daily",
+              "none"
+            ]
+          }
+        },
+        "required": [
+          "version",
+          "acceptEula"
+        ]
+      }
+    },
+    {
+      "key": "gitea",
+      "name": "Gitea (native binary)",
+      "description": "Self-hosted Git service from the official signed release binary, run as an isolated systemd service.",
+      "engines": [
+        "native"
+      ],
+      "category": "apps",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "name": {
+            "default": "gitea",
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{1,30}$"
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^\\d+\\.\\d+\\.\\d+$"
+          },
+          "port": {
+            "default": 3000,
+            "type": "integer",
+            "minimum": 1024,
+            "maximum": 65535
+          },
+          "memoryMb": {
+            "default": 512,
+            "type": "integer",
+            "minimum": 128,
+            "maximum": 2048
+          },
+          "exposure": {
+            "default": "lan",
+            "type": "string",
+            "enum": [
+              "lan",
+              "localhost"
+            ]
+          },
+          "backup": {
+            "default": "daily",
+            "type": "string",
+            "enum": [
+              "daily",
+              "none"
+            ]
+          }
+        },
+        "required": [
+          "version"
+        ]
+      }
+    },
+    {
+      "key": "uptime-kuma",
+      "name": "Uptime Kuma",
+      "description": "Self-hosted uptime monitoring dashboard.",
+      "engines": [
+        "docker"
+      ],
+      "category": "apps",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{1,30}$"
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "port": {
+            "default": 3001,
+            "type": "integer",
+            "minimum": 1024,
+            "maximum": 65535
+          },
+          "memoryMb": {
+            "default": 256,
+            "type": "integer",
+            "minimum": 64,
+            "maximum": 4096
+          },
+          "cpus": {
+            "default": 1,
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 4
+          },
+          "exposure": {
+            "default": "lan",
+            "type": "string",
+            "enum": [
+              "lan",
+              "localhost"
+            ]
+          },
+          "backup": {
+            "default": "daily",
+            "type": "string",
+            "enum": [
+              "daily",
+              "none"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "version"
+        ]
+      }
+    },
+    {
+      "key": "node-red",
+      "name": "Node-RED",
+      "description": "Flow-based automation editor.",
+      "engines": [
+        "docker"
+      ],
+      "category": "apps",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{1,30}$"
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "port": {
+            "default": 1880,
+            "type": "integer",
+            "minimum": 1024,
+            "maximum": 65535
+          },
+          "memoryMb": {
+            "default": 256,
+            "type": "integer",
+            "minimum": 64,
+            "maximum": 4096
+          },
+          "cpus": {
+            "default": 1,
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 4
+          },
+          "exposure": {
+            "default": "lan",
+            "type": "string",
+            "enum": [
+              "lan",
+              "localhost"
+            ]
+          },
+          "backup": {
+            "default": "daily",
+            "type": "string",
+            "enum": [
+              "daily",
+              "none"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "version"
+        ]
+      }
+    },
+    {
+      "key": "nginx-static",
+      "name": "Nginx static site",
+      "description": "Serves files from a persistent directory.",
+      "engines": [
+        "docker"
+      ],
+      "category": "apps",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{1,30}$"
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "port": {
+            "default": 8080,
+            "type": "integer",
+            "minimum": 1024,
+            "maximum": 65535
+          },
+          "memoryMb": {
+            "default": 64,
+            "type": "integer",
+            "minimum": 64,
+            "maximum": 4096
+          },
+          "cpus": {
+            "default": 1,
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 4
+          },
+          "exposure": {
+            "default": "lan",
+            "type": "string",
+            "enum": [
+              "lan",
+              "localhost"
+            ]
+          },
+          "backup": {
+            "default": "daily",
+            "type": "string",
+            "enum": [
+              "daily",
+              "none"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "version"
+        ]
+      }
+    },
+    {
+      "key": "generic-docker",
+      "name": "Docker Hub image",
+      "description": "Any Docker Hub image pinned to an explicit tag and digest, with declared ports and volumes.",
+      "engines": [
+        "docker"
+      ],
+      "category": "custom",
+      "params": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{1,30}$"
+          },
+          "image": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*(?:\\/[a-z0-9]+(?:[._-][a-z0-9]+)*)?$"
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}$"
+          },
+          "ports": {
+            "default": [],
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "host": {
+                  "type": "integer",
+                  "minimum": 1024,
+                  "maximum": 65535
+                },
+                "container": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 65535
+                },
+                "protocol": {
+                  "default": "tcp",
+                  "type": "string",
+                  "enum": [
+                    "tcp",
+                    "udp"
+                  ]
+                }
+              },
+              "required": [
+                "host",
+                "container"
+              ]
+            }
+          },
+          "volumes": {
+            "default": [],
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9-]{1,20}$"
+                },
+                "containerPath": {
+                  "type": "string",
+                  "pattern": "^\\/[A-Za-z0-9._/-]{1,200}$"
+                }
+              },
+              "required": [
+                "name",
+                "containerPath"
+              ]
+            }
+          },
+          "env": {
+            "default": {},
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "pattern": "^[A-Z_][A-Z0-9_]{0,63}$"
+            },
+            "additionalProperties": {
+              "type": "string",
+              "maxLength": 500
+            }
+          },
+          "memoryMb": {
+            "default": 256,
+            "type": "integer",
+            "minimum": 32,
+            "maximum": 4096
+          },
+          "cpus": {
+            "default": 1,
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 4
+          },
+          "exposure": {
+            "default": "lan",
+            "type": "string",
+            "enum": [
+              "lan",
+              "localhost"
+            ]
+          },
+          "backup": {
+            "default": "none",
+            "type": "string",
+            "enum": [
+              "daily",
+              "none"
+            ]
+          },
+          "healthPort": {
+            "type": "integer",
+            "minimum": 1024,
+            "maximum": 65535
+          }
+        },
+        "required": [
+          "name",
+          "image",
+          "version"
+        ]
+      }
+    }
+  ]
+}

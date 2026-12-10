@@ -1,0 +1,147 @@
+{
+  "ok": true,
+  "data": {
+    "id": "56b2521c-608d-4384-b55c-07ee770ece5c",
+    "node_id": "local",
+    "name": "minecraft",
+    "app_key": "minecraft-java",
+    "version": "1.21.4",
+    "engine": "docker",
+    "state": "AWAITING_APPROVAL",
+    "manifest": {
+      "apiVersion": "pipilot/v1",
+      "name": "minecraft",
+      "template": "minecraft-java",
+      "engine": "docker",
+      "version": "1.21.4",
+      "docker": {
+        "image": "itzg/minecraft-server",
+        "tag": "java21",
+        "digest": "sha256:abababababababababababababababababababababababababababababababab",
+        "env": {},
+        "ports": [
+          {
+            "host": 25565,
+            "container": 25565,
+            "protocol": "tcp",
+            "hostIp": "0.0.0.0"
+          }
+        ],
+        "volumes": [
+          {
+            "name": "data",
+            "containerPath": "/data"
+          }
+        ],
+        "restartPolicy": "unless-stopped"
+      },
+      "resources": {
+        "memoryMb": 2560,
+        "cpus": 2,
+        "diskMb": 3072
+      },
+      "health": {
+        "type": "tcp",
+        "port": 25565,
+        "timeoutSec": 300,
+        "startPeriodSec": 30
+      },
+      "backup": {
+        "schedule": "daily"
+      },
+      "exposure": "lan"
+    },
+    "plan_hash": "4741aad0b814c6c057b527ef9f5e2b7ca42de9fd1a74b58697fcb1cf879dacb4",
+    "idempotency_key": null,
+    "previous_deployment_id": null,
+    "created_by": null,
+    "created_at": 1796489574868,
+    "updated_at": 1796489574873,
+    "completed_at": null,
+    "plan": {
+      "manifest": {
+        "apiVersion": "pipilot/v1",
+        "name": "minecraft",
+        "template": "minecraft-java",
+        "engine": "docker",
+        "version": "1.21.4",
+        "docker": {
+          "image": "itzg/minecraft-server",
+          "tag": "java21",
+          "digest": "sha256:abababababababababababababababababababababababababababababababab",
+          "env": {},
+          "ports": [
+            {
+              "host": 25565,
+              "container": 25565,
+              "protocol": "tcp",
+              "hostIp": "0.0.0.0"
+            }
+          ],
+          "volumes": [
+            {
+              "name": "data",
+              "containerPath": "/data"
+            }
+          ],
+          "restartPolicy": "unless-stopped"
+        },
+        "resources": {
+          "memoryMb": 2560,
+          "cpus": 2,
+          "diskMb": 3072
+        },
+        "health": {
+          "type": "tcp",
+          "port": 25565,
+          "timeoutSec": 300,
+          "startPeriodSec": 30
+        },
+        "backup": {
+          "schedule": "daily"
+        },
+        "exposure": "lan"
+      },
+      "planHash": "4741aad0b814c6c057b527ef9f5e2b7ca42de9fd1a74b58697fcb1cf879dacb4",
+      "checks": [
+        {
+          "name": "version",
+          "status": "pass",
+          "detail": "Minecraft 1.21.4 (release) exists; requires Java 21"
+        },
+        {
+          "name": "memory",
+          "status": "pass",
+          "detail": "2560 MiB limit; 5859 MiB available, 2048 MiB reserved"
+        },
+        {
+          "name": "cpu-load",
+          "status": "warn",
+          "detail": "load 3.40 on 4 cores"
+        }
+      ],
+      "estimate": {
+        "memoryMb": 2560,
+        "cpus": 2,
+        "diskMb": 3072
+      },
+      "notes": [],
+      "deploymentMethod": "Docker container",
+      "source": "docker.io/itzg/minecraft-server:java21@sha256:abababababababababababababababababababababababababababababababab",
+      "filesystemChanges": [
+        "/var/lib/pipilot/deployments/minecraft/data (persistent, mounted at /data)"
+      ],
+      "networkExposure": "Reachable from your LAN and tailnet on ports 25565",
+      "backupPlan": "Daily backup of persistent data",
+      "rollbackPlan": "On failure the new container is removed automatically.",
+      "conflicts": [],
+      "warnings": [
+        "load 3.40 on 4 cores"
+      ]
+    },
+    "request": null,
+    "result": null,
+    "error": null,
+    "job_id": null
+  }
+}

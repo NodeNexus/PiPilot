@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "data": [
+    {
+      "id": "905dd7a7-259a-4925-bf1c-444c7d06e3bd",
+      "rule_id": null,
+      "kind": "service_failure",
+      "severity": "critical",
+      "message": "systemd:nginx.service has failed (failed)",
+      "started_at": 1796489574853,
+      "resolved_at": null,
+      "acknowledged_at": null
+    }
+  ]
+}

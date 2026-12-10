@@ -1,0 +1,53 @@
+[Unit]
+Description=PiPilot AI management agent
+Documentation=file:///opt/pipilot/docs/INSTALLATION.md
+After=network-online.target docker.service tailscaled.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pipilot
+Group=pipilot
+# docker: Engine API socket access (root-equivalent; see docs/SECURITY.md)
+# systemd-journal: read logs of registered units
+SupplementaryGroups=systemd-journal
+WorkingDirectory=/opt/pipilot/agent
+Environment=NODE_ENV=production
+Environment=PIPILOT_CONFIG=/etc/pipilot/config.json
+EnvironmentFile=-/etc/pipilot/secrets.env
+ExecStart=/usr/bin/node /opt/pipilot/agent/src/index.js
+Restart=on-failure
+RestartSec=5
+# Exit code 78 = invalid configuration: do not restart-loop.
+RestartPreventExitStatus=78
+TimeoutStopSec=15
+
+# ---- Hardening ----
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=true
+PrivateDevices=true
+ReadWritePaths=/var/lib/pipilot /var/log/pipilot
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+RestrictSUIDSGID=true
+RestrictRealtime=true
+RestrictNamespaces=true
+LockPersonality=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+UMask=0027
+
+# ---- Resource ceiling: PiPilot must never starve UniStick.Co ----
+# Quick Deploy apps, npm install and cloudflared run inside this limit too.
+MemoryMax=1G
+CPUQuota=200%
+# An over-limit child is killed on its own; the agent keeps running.
+OOMPolicy=continue
+Nice=5
+
+[Install]
+WantedBy=multi-user.target

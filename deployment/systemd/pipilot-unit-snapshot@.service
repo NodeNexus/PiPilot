@@ -1,0 +1,16 @@
+# Root-owned oneshot that runs the reviewed PiPilot unit helper for ONE deployment.
+# The agent (user pipilot, NoNewPrivileges) can only *start* this unit via the polkit
+# rule for pipilot-* units; it cannot change what runs here.
+# %i is the deployment name; the helper re-validates it (^[a-z][a-z0-9-]{1,30}$).
+[Unit]
+Description=PiPilot unit helper: snapshot-state pipilot-%i.service
+CollectMode=inactive-or-failed
+
+[Service]
+Type=oneshot
+User=root
+ExecStart=/usr/local/lib/pipilot/pipilot-unit-helper snapshot-state pipilot-%i.service
+TimeoutStartSec=170
+PrivateTmp=yes
+NoNewPrivileges=yes
+ProtectHome=yes

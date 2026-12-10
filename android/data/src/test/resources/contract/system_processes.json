@@ -1,0 +1,36 @@
+{
+  "ok": true,
+  "data": {
+    "total": 2,
+    "processes": [
+      {
+        "pid": 4242,
+        "ppid": 1,
+        "name": "node (server)",
+        "state": "R",
+        "threads": 11,
+        "rssBytes": 122880000,
+        "uid": 1000,
+        "user": null,
+        "startTime": 1796403183314,
+        "command": null,
+        "cpuTicks": 3700,
+        "cpuPercent": null
+      },
+      {
+        "pid": 1,
+        "ppid": 0,
+        "name": "systemd",
+        "state": "S",
+        "threads": 1,
+        "rssBytes": 12288000,
+        "uid": 0,
+        "user": null,
+        "startTime": 1796403174364,
+        "command": null,
+        "cpuTicks": 150,
+        "cpuPercent": null
+      }
+    ]
+  }
+}

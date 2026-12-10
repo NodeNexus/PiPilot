@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "data": [
+    {
+      "id": "8b7297ca-1057-4f08-8077-c6b55a7a6ff7",
+      "device_id": "2c2448ed-bb5c-4eaf-a61d-272f49f5add6",
+      "title": "Server health",
+      "created_at": 1796489574956,
+      "updated_at": 1796489574958,
+      "archived_at": null,
+      "last_task_id": null
+    }
+  ]
+}

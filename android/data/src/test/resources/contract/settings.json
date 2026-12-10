@@ -1,0 +1,84 @@
+{
+  "ok": true,
+  "data": {
+    "settings": {
+      "ai.enabled": {
+        "value": true,
+        "default": true,
+        "description": "Allow AI conversations"
+      },
+      "ai.emergencyStop": {
+        "value": false,
+        "default": false,
+        "description": "Halts all AI activity immediately"
+      },
+      "ai.provider": {
+        "value": {
+          "kind": "openai-compatible",
+          "baseUrl": "https://api.openai.com/v1",
+          "model": "gpt-4.1-mini",
+          "temperature": 0.2,
+          "maxSteps": 8
+        },
+        "default": {
+          "kind": "openai-compatible",
+          "baseUrl": "https://api.openai.com/v1",
+          "model": "gpt-4.1-mini",
+          "temperature": 0.2,
+          "maxSteps": 8
+        },
+        "description": "LLM provider (API key is stored separately)"
+      },
+      "terminal.enabled": {
+        "value": false,
+        "default": false,
+        "description": "Interactive terminal (owner only)"
+      },
+      "terminal.idleTimeoutSec": {
+        "value": 900,
+        "default": 900,
+        "description": "Terminal idle timeout"
+      },
+      "backups.retentionDays": {
+        "value": 14,
+        "default": 14,
+        "description": "Delete PiPilot backups older than this"
+      },
+      "backups.minKeep": {
+        "value": 3,
+        "default": 3,
+        "description": "Always keep at least this many backups per source"
+      },
+      "backups.dailyDatabase": {
+        "value": true,
+        "default": true,
+        "description": "Daily backup of the PiPilot database"
+      },
+      "resources.reserveMemoryMb": {
+        "value": 2048,
+        "default": 2048,
+        "description": "RAM kept free for the OS and existing services"
+      },
+      "resources.reserveDiskMb": {
+        "value": 4096,
+        "default": 4096,
+        "description": "Disk kept free"
+      },
+      "resources.maxDeploymentMemoryPct": {
+        "value": 50,
+        "default": 50,
+        "description": "Max share of total RAM for all PiPilot deployments"
+      },
+      "approvals.ttlSec": {
+        "value": 1800,
+        "default": 1800,
+        "description": "Approval request lifetime"
+      }
+    },
+    "secrets": {
+      "llmApiKey": {
+        "configured": false
+      }
+    }
+  }
+}

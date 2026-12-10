@@ -1,0 +1,17 @@
+{
+  "nodeId": "local",
+  "host": "127.0.0.1",
+  "port": 7310,
+  "dataDir": "/var/lib/pipilot",
+  "logLevel": "info",
+  "telemetry": { "intervalMs": 2000, "historyIntervalMs": 60000, "retentionDays": 7 },
+  "auth": { "accessTokenTtlSec": 900, "refreshTokenTtlDays": 180, "pairingCodeTtlSec": 600 },
+  "docker": { "enabled": true, "socketPath": "/var/run/docker.sock" },
+  "pm2": { "enabled": false, "bin": "pm2", "home": null },
+  "files": {
+    "roots": [
+      { "name": "pipilot-data", "path": "/var/lib/pipilot/deployments", "mode": "rw" },
+      { "name": "pipilot-logs", "path": "/var/log/pipilot", "mode": "ro" }
+    ]
+  }
+}

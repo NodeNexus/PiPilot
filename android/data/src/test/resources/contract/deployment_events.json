@@ -1,0 +1,55 @@
+{
+  "ok": true,
+  "data": [
+    {
+      "id": 1,
+      "deployment_id": "56b2521c-608d-4384-b55c-07ee770ece5c",
+      "seq": 1,
+      "from_state": null,
+      "to_state": "CREATED",
+      "message": "Deployment created",
+      "data": null,
+      "created_at": 1796489574868
+    },
+    {
+      "id": 2,
+      "deployment_id": "56b2521c-608d-4384-b55c-07ee770ece5c",
+      "seq": 2,
+      "from_state": "CREATED",
+      "to_state": "INSPECTING",
+      "message": "Inspecting host resources, ports and runtimes",
+      "data": null,
+      "created_at": 1796489574869
+    },
+    {
+      "id": 3,
+      "deployment_id": "56b2521c-608d-4384-b55c-07ee770ece5c",
+      "seq": 3,
+      "from_state": "INSPECTING",
+      "to_state": "PLANNING",
+      "message": "Resolving Minecraft 1.21.4",
+      "data": null,
+      "created_at": 1796489574870
+    },
+    {
+      "id": 4,
+      "deployment_id": "56b2521c-608d-4384-b55c-07ee770ece5c",
+      "seq": 4,
+      "from_state": "PLANNING",
+      "to_state": "VALIDATING",
+      "message": "Running admission control",
+      "data": null,
+      "created_at": 1796489574870
+    },
+    {
+      "id": 5,
+      "deployment_id": "56b2521c-608d-4384-b55c-07ee770ece5c",
+      "seq": 5,
+      "from_state": "VALIDATING",
+      "to_state": "AWAITING_APPROVAL",
+      "message": "Plan ready for human approval",
+      "data": "{\"approvalId\":\"2c6b75e5-f08f-403f-8f89-1b8287d65702\",\"planHash\":\"4741aad0b814c6c057b527ef9f5e2b7ca42de9fd1a74b58697fcb1cf879dacb4\"}",
+      "created_at": 1796489574873
+    }
+  ]
+}

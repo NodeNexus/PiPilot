@@ -1,0 +1,31 @@
+{
+  "ok": true,
+  "data": {
+    "deviceId": "2c2448ed-bb5c-4eaf-a61d-272f49f5add6",
+    "deviceName": "test-owner",
+    "role": "owner",
+    "capabilities": [
+      "system:read",
+      "services:read",
+      "services:control",
+      "services:register",
+      "docker:read",
+      "docker:control",
+      "files:read",
+      "files:write",
+      "logs:read",
+      "terminal:use",
+      "ai:use",
+      "deployments:read",
+      "deployments:approve",
+      "backups:read",
+      "backups:create",
+      "backups:restore",
+      "devices:manage",
+      "settings:write",
+      "audit:read",
+      "notifications:read"
+    ],
+    "sessionId": "86c5d4d2-8c8d-422d-ac0a-19c282afc92e"
+  }
+}

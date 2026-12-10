@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "data": [
+    {
+      "unit": "nginx.service",
+      "load": "loaded",
+      "active": "active",
+      "sub": "running",
+      "description": "nginx",
+      "ref": "nginx.service",
+      "registered": true,
+      "registryId": "ef36154b-f1a7-4c8f-b537-4236861bd4c4"
+    }
+  ]
+}

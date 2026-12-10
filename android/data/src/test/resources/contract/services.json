@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "data": [
+    {
+      "id": "ef36154b-f1a7-4c8f-b537-4236861bd4c4",
+      "kind": "systemd",
+      "ref": "nginx.service",
+      "displayName": "nginx.service",
+      "owner": "external",
+      "protected": true,
+      "permissions": [],
+      "notes": null,
+      "createdAt": 1796489574838,
+      "updatedAt": 1796489574838,
+      "status": {
+        "unit": "nginx.service",
+        "activeState": "active",
+        "subState": "running",
+        "restarts": 0,
+        "unexpectedExit": false
+      }
+    },
+    {
+      "id": "b682b67a-1feb-4d6e-b847-945f230e1aa2",
+      "kind": "systemd",
+      "ref": "pipilot-mc.service",
+      "displayName": "pipilot-mc.service",
+      "owner": "pipilot",
+      "protected": false,
+      "permissions": [
+        "start",
+        "stop",
+        "restart"
+      ],
+      "notes": null,
+      "createdAt": 1796489574842,
+      "updatedAt": 1796489574842,
+      "status": {
+        "unit": "pipilot-mc.service",
+        "activeState": "active",
+        "subState": "running",
+        "restarts": 0,
+        "unexpectedExit": false
+      }
+    }
+  ]
+}

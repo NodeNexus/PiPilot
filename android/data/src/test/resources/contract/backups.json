@@ -1,0 +1,22 @@
+{
+  "ok": true,
+  "data": [
+    {
+      "id": "8fafd251-f363-40e6-96fa-fca1e333715e",
+      "node_id": "local",
+      "kind": "database",
+      "source": "C:\\Users\\VNAV-PC\\AppData\\Local\\Temp\\pipilot-test-AibjRE\\pipilot.db",
+      "size_bytes": 294912,
+      "sha256": "a2065286c6ae5c6d8ed06bae3b8086e9a73c9ff29a4fae8157b187b86bfa3441",
+      "status": "completed",
+      "error": null,
+      "created_at": 1796489574907,
+      "verified_at": null,
+      "retention_until": 1797699174931,
+      "label": "manual",
+      "deployment_id": null,
+      "file_count": 1,
+      "directory": "20261205-165254-database-8fafd251"
+    }
+  ]
+}

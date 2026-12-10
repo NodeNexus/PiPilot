@@ -1,0 +1,161 @@
+{
+  "ok": true,
+  "data": [
+    {
+      "name": "get_system_overview",
+      "kind": "read",
+      "capability": "system:read",
+      "description": "Current health summary: CPU, memory, temperature, root disk, network rates, uptime."
+    },
+    {
+      "name": "get_cpu_stats",
+      "kind": "read",
+      "capability": "system:read",
+      "description": "CPU model, per-core usage and frequency, load averages, iowait."
+    },
+    {
+      "name": "get_memory_stats",
+      "kind": "read",
+      "capability": "system:read",
+      "description": "Memory and swap in MiB."
+    },
+    {
+      "name": "get_disk_stats",
+      "kind": "read",
+      "capability": "system:read",
+      "description": "Filesystems (MiB) and disk I/O rates."
+    },
+    {
+      "name": "get_network_stats",
+      "kind": "read",
+      "capability": "system:read",
+      "description": "Interfaces, addresses, current rates, Tailscale state."
+    },
+    {
+      "name": "get_process_list",
+      "kind": "read",
+      "capability": "system:read",
+      "description": "Top processes by CPU or memory (name, pid, user, RSS MiB, CPU%)."
+    },
+    {
+      "name": "list_services",
+      "kind": "read",
+      "capability": "services:read",
+      "description": "Services registered with PiPilot (systemd, PM2, Docker) with status and protection flag."
+    },
+    {
+      "name": "get_service_status",
+      "kind": "read",
+      "capability": "services:read",
+      "description": "Status of one registered service."
+    },
+    {
+      "name": "get_service_logs",
+      "kind": "read",
+      "capability": "logs:read",
+      "description": "Recent redacted log lines of a registered service."
+    },
+    {
+      "name": "restart_service",
+      "kind": "approval",
+      "capability": "services:read",
+      "description": "Request a restart of a registered, unprotected service. Creates an approval the user must confirm on their phone; does not restart anything by itself."
+    },
+    {
+      "name": "list_docker_containers",
+      "kind": "read",
+      "capability": "docker:read",
+      "description": "All containers with state, image, ports and whether PiPilot may control them."
+    },
+    {
+      "name": "inspect_container",
+      "kind": "read",
+      "capability": "docker:read",
+      "description": "Container configuration (no environment values), resources, restart policy, live stats."
+    },
+    {
+      "name": "get_container_logs",
+      "kind": "read",
+      "capability": "logs:read",
+      "description": "Recent redacted logs of a registered container."
+    },
+    {
+      "name": "inspect_host",
+      "kind": "read",
+      "capability": "system:read",
+      "description": "Deployment-relevant host facts: architecture, free RAM/disk, Docker availability, occupied ports, Java runtime, resource reservations."
+    },
+    {
+      "name": "list_deployment_templates",
+      "kind": "read",
+      "capability": "deployments:read",
+      "description": "Reviewed deployment templates with their parameters (JSON Schema)."
+    },
+    {
+      "name": "check_application_version",
+      "kind": "read",
+      "capability": "deployments:read",
+      "description": "Verify that a specific version exists upstream (Mojang, Docker Hub, GitHub releases). Lists available versions when it does not."
+    },
+    {
+      "name": "validate_deployment_plan",
+      "kind": "read",
+      "capability": "deployments:read",
+      "description": "Dry run: resolve versions and run admission control for a template without creating anything."
+    },
+    {
+      "name": "request_deployment_approval",
+      "kind": "approval",
+      "capability": "deployments:read",
+      "description": "Create a deployment plan for a template. Runs version checks and admission control, then asks the user to approve the exact plan on their phone. Nothing is installed until they approve."
+    },
+    {
+      "name": "execute_deployment",
+      "kind": "read",
+      "capability": "deployments:read",
+      "description": "Execution starts only when the user approves the plan on their phone. This tool reports whether that has happened and the current state; it cannot start execution itself."
+    },
+    {
+      "name": "verify_deployment",
+      "kind": "read",
+      "capability": "deployments:read",
+      "description": "Current state, recent events and a live health probe of a deployment."
+    },
+    {
+      "name": "rollback_deployment",
+      "kind": "approval",
+      "capability": "deployments:read",
+      "description": "Request rollback/removal of a completed PiPilot deployment (data is kept). Requires user approval."
+    },
+    {
+      "name": "create_backup",
+      "kind": "write",
+      "capability": "backups:create",
+      "description": "Create a new backup (never overwrites existing backups). kind: database | config | manifests | deployment-data (requires deploymentId)."
+    },
+    {
+      "name": "list_backups",
+      "kind": "read",
+      "capability": "backups:read",
+      "description": "Recent backups with status."
+    },
+    {
+      "name": "verify_backup",
+      "kind": "read",
+      "capability": "backups:read",
+      "description": "Re-hash a backup and integrity-check database copies."
+    },
+    {
+      "name": "request_restore_approval",
+      "kind": "approval",
+      "capability": "backups:read",
+      "description": "Request restoring a backup. Shows the user exactly what will be replaced; requires approval on their phone."
+    },
+    {
+      "name": "get_alerts",
+      "kind": "read",
+      "capability": "notifications:read",
+      "description": "Open and recent alerts."
+    }
+  ]
+}

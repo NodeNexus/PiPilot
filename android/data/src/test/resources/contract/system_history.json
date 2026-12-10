@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "data": [
+    {
+      "ts": 1796489574772,
+      "cpu_pct": null,
+      "load1": 0.52,
+      "mem_used": 2046513152,
+      "mem_total": 8190513152,
+      "swap_used": 104855552,
+      "temp_c": 52.123,
+      "disk_used_pct": 35.2112676056338,
+      "net_rx_bps": 0,
+      "net_tx_bps": 0
+    }
+  ],
+  "meta": {
+    "from": 1796403174830,
+    "to": 1796489574830
+  }
+}

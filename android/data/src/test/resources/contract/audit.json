@@ -1,0 +1,68 @@
+{
+  "ok": true,
+  "data": [
+    {
+      "id": 7,
+      "ts": 1796489574902,
+      "request_id": "79c69c92-a32d-4f6f-b24e-0bb2bf97cd97",
+      "actor_type": "device",
+      "actor_id": "2c2448ed-bb5c-4eaf-a61d-272f49f5add6",
+      "action": "backups.create",
+      "resource": "job:63de0530-4c37-45e1-bd49-2366baa34ed5",
+      "outcome": "success",
+      "detail": "{\"kind\":\"database\"}",
+      "ip": "127.0.0.1"
+    },
+    {
+      "id": 6,
+      "ts": 1796489574898,
+      "request_id": null,
+      "actor_type": "device",
+      "actor_id": "2c2448ed-bb5c-4eaf-a61d-272f49f5add6",
+      "action": "approval.reject",
+      "resource": "approval:2c6b75e5-f08f-403f-8f89-1b8287d65702",
+      "outcome": "success",
+      "detail": "{\"subject\":\"deployment.execute\",\"planHash\":\"4741aad0b814c6c057b527ef9f5e2b7ca42de9fd1a74b58697fcb1cf879dacb4\"}",
+      "ip": null
+    },
+    {
+      "id": 5,
+      "ts": 1796489574890,
+      "request_id": "0f926b28-0508-418b-a291-214849af6443",
+      "actor_type": "device",
+      "actor_id": "2c2448ed-bb5c-4eaf-a61d-272f49f5add6",
+      "action": "auth.device_key.register",
+      "resource": "device:2c2448ed-bb5c-4eaf-a61d-272f49f5add6",
+      "outcome": "success",
+      "detail": null,
+      "ip": "127.0.0.1"
+    },
+    {
+      "id": 4,
+      "ts": 1796489574843,
+      "request_id": "cbc7bedc-f320-46ad-b790-b3eda82eedda",
+      "actor_type": "device",
+      "actor_id": "2c2448ed-bb5c-4eaf-a61d-272f49f5add6",
+      "action": "services.register",
+      "resource": "systemd:pipilot-mc.service",
+      "outcome": "success",
+      "detail": "{\"protected\":false,\"permissions\":[\"start\",\"stop\",\"restart\"]}",
+      "ip": "127.0.0.1"
+    },
+    {
+      "id": 3,
+      "ts": 1796489574839,
+      "request_id": "ce686202-c685-41e5-9726-d7f19d459f38",
+      "actor_type": "device",
+      "actor_id": "2c2448ed-bb5c-4eaf-a61d-272f49f5add6",
+      "action": "services.register",
+      "resource": "systemd:nginx.service",
+      "outcome": "success",
+      "detail": "{\"protected\":true,\"permissions\":[]}",
+      "ip": "127.0.0.1"
+    }
+  ],
+  "meta": {
+    "nextCursor": 3
+  }
+}

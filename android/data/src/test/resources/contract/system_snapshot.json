@@ -1,0 +1,166 @@
+{
+  "ok": true,
+  "data": {
+    "ts": 1796489574772,
+    "intervalSec": 0.093,
+    "system": {
+      "hostname": "VNAV-PC",
+      "arch": "x86_64",
+      "kernel": "6.6.51+rpt-rpi-v8",
+      "os": {
+        "prettyName": "Debian GNU/Linux 12 (bookworm)",
+        "id": "debian",
+        "versionId": "12",
+        "codename": "bookworm"
+      },
+      "board": "Raspberry Pi 4 Model B Rev 1.4",
+      "cpuModel": "Cortex-A72",
+      "cpuCores": 4,
+      "uptimeSec": 86400.5,
+      "bootTime": 1796403174272,
+      "processes": 2
+    },
+    "cpu": {
+      "model": "Cortex-A72",
+      "cores": 4,
+      "usagePercent": null,
+      "perCore": [
+        {
+          "core": 0,
+          "usagePercent": null,
+          "mhz": 1800
+        },
+        {
+          "core": 1,
+          "usagePercent": null,
+          "mhz": 1800
+        },
+        {
+          "core": 2,
+          "usagePercent": null,
+          "mhz": 1800
+        },
+        {
+          "core": 3,
+          "usagePercent": null,
+          "mhz": 1800
+        }
+      ],
+      "iowaitPercent": null,
+      "load": {
+        "load1": 0.52,
+        "load5": 0.48,
+        "load15": 0.4,
+        "runnable": 2,
+        "threads": 345
+      }
+    },
+    "memory": {
+      "total": 8190513152,
+      "free": 4194304000,
+      "available": 6144000000,
+      "used": 2046513152,
+      "buffers": 102400000,
+      "cached": 1638400000,
+      "usedPercent": 24.986385028882744,
+      "swap": {
+        "total": 209711104,
+        "free": 104855552,
+        "used": 104855552
+      }
+    },
+    "thermal": {
+      "cpuCelsius": 52.123,
+      "zones": [
+        {
+          "zone": "thermal_zone0",
+          "type": "cpu-thermal",
+          "celsius": 52.123
+        }
+      ],
+      "throttling": {
+        "raw": "0x50000",
+        "underVoltageNow": false,
+        "freqCappedNow": false,
+        "throttledNow": false,
+        "softTempLimitNow": false,
+        "underVoltageOccurred": true,
+        "freqCappedOccurred": false,
+        "throttledOccurred": true,
+        "softTempLimitOccurred": false
+      }
+    },
+    "storage": {
+      "filesystems": [
+        {
+          "device": "/dev/mmcblk0p2",
+          "mountpoint": "/",
+          "fstype": "ext4",
+          "readOnly": false,
+          "total": 30720000000,
+          "used": 10240000000,
+          "available": 18841600000,
+          "usedPercent": 35.2112676056338
+        },
+        {
+          "device": "/dev/mmcblk0p1",
+          "mountpoint": "/boot/firmware",
+          "fstype": "vfat",
+          "readOnly": false,
+          "total": 30720000000,
+          "used": 10240000000,
+          "available": 18841600000,
+          "usedPercent": 35.2112676056338
+        }
+      ],
+      "io": [
+        {
+          "device": "mmcblk0",
+          "readBps": 0,
+          "writeBps": 0
+        }
+      ],
+      "health": "unknown"
+    },
+    "network": {
+      "hasDefaultRoute": true,
+      "tailscaleUp": true,
+      "interfaces": [
+        {
+          "name": "eth0",
+          "addresses": [],
+          "operstate": "up",
+          "rxBytes": 1000000,
+          "txBytes": 500000,
+          "rxErrors": 0,
+          "txErrors": 0,
+          "rxBps": 0,
+          "txBps": 0
+        },
+        {
+          "name": "tailscale0",
+          "addresses": [],
+          "operstate": "unknown",
+          "rxBytes": 5000,
+          "txBytes": 4000,
+          "rxErrors": 0,
+          "txErrors": 0,
+          "rxBps": 0,
+          "txBps": 0
+        }
+      ],
+      "totals": {
+        "rxBps": 0,
+        "txBps": 0
+      }
+    },
+    "summary": {
+      "cpuPercent": null,
+      "memUsedPercent": 24.986385028882744,
+      "tempC": 52.123,
+      "rootDiskUsedPercent": 35.2112676056338,
+      "netRxBps": 0,
+      "netTxBps": 0
+    }
+  }
+}

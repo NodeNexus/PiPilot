@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+# Runtime data / secrets — never commit
+*.db
+*.db-wal
+*.db-shm
+*.key
+*.pem
+.env
+.env.*
+!.env.example
+config.local.json
+secrets/
+# Logs & coverage
+*.log
+coverage/
+.tmp/
+# Android / Gradle
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
+*.apk
+*.aab
+*.jks
+*.keystore
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+android/keystore.properties
+android/keystore/
+
+# IDE (machine-specific)
+.idea/

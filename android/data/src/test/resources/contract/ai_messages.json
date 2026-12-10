@@ -1,0 +1,81 @@
+{
+  "ok": true,
+  "data": [
+    {
+      "id": "d59f7567-1095-4fb6-b48c-1e0586fd7a40",
+      "conversation_id": "8b7297ca-1057-4f08-8077-c6b55a7a6ff7",
+      "role": "user",
+      "kind": "text",
+      "content": "How is the Pi doing?",
+      "tool_call_id": null,
+      "metadata": null,
+      "created_at": 1796489574957
+    },
+    {
+      "id": "2f2e63bf-222a-4754-8f3c-376575cc7a0a",
+      "conversation_id": "8b7297ca-1057-4f08-8077-c6b55a7a6ff7",
+      "role": "assistant",
+      "kind": "tool_call",
+      "content": "",
+      "tool_call_id": null,
+      "metadata": {
+        "toolCalls": [
+          {
+            "id": "call_1",
+            "name": "get_system_overview",
+            "arguments": "{}"
+          }
+        ]
+      },
+      "created_at": 1796489574957
+    },
+    {
+      "id": "5b799e05-aae0-45fd-9250-4e34a9849559",
+      "conversation_id": "8b7297ca-1057-4f08-8077-c6b55a7a6ff7",
+      "role": "tool",
+      "kind": "tool_result",
+      "content": "{\"cpuPercent\":12.5}",
+      "tool_call_id": "call_1",
+      "metadata": {
+        "name": "get_system_overview",
+        "status": "succeeded"
+      },
+      "created_at": 1796489574957
+    },
+    {
+      "id": "ce54c22c-b450-45a7-be17-9a8c8e7a8956",
+      "conversation_id": "8b7297ca-1057-4f08-8077-c6b55a7a6ff7",
+      "role": "assistant",
+      "kind": "approval",
+      "content": "",
+      "tool_call_id": null,
+      "metadata": {
+        "approvalId": "2c6b75e5-f08f-403f-8f89-1b8287d65702",
+        "subject": "deployment.execute",
+        "deploymentId": "56b2521c-608d-4384-b55c-07ee770ece5c",
+        "summary": {
+          "title": "Deploy Minecraft Java Edition server 1.21.4",
+          "name": "minecraft",
+          "engine": "docker",
+          "version": "1.21.4",
+          "memoryMb": 2560,
+          "ports": "Reachable from your LAN and tailnet on ports 25565"
+        }
+      },
+      "created_at": 1796489574958
+    },
+    {
+      "id": "9c95d947-76e2-4b6a-8d1f-458ffe07d5ac",
+      "conversation_id": "8b7297ca-1057-4f08-8077-c6b55a7a6ff7",
+      "role": "assistant",
+      "kind": "text",
+      "content": "### Observed\n- CPU **12.5 %**\n- Memory 31 % used",
+      "tool_call_id": null,
+      "metadata": null,
+      "created_at": 1796489574958
+    }
+  ],
+  "meta": {
+    "activeTask": null
+  }
+}

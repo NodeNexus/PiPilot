@@ -1,0 +1,60 @@
+{
+  "ok": true,
+  "data": [
+    {
+      "id": "default-cpu",
+      "metric": "cpu_pct",
+      "comparator": ">=",
+      "threshold": 90,
+      "duration_sec": 120,
+      "severity": "warning",
+      "enabled": 1,
+      "created_at": 1796489574365,
+      "updated_at": 1796489574365
+    },
+    {
+      "id": "default-disk",
+      "metric": "disk_used_pct",
+      "comparator": ">=",
+      "threshold": 90,
+      "duration_sec": 0,
+      "severity": "critical",
+      "enabled": 1,
+      "created_at": 1796489574365,
+      "updated_at": 1796489574365
+    },
+    {
+      "id": "default-mem",
+      "metric": "mem_used_pct",
+      "comparator": ">=",
+      "threshold": 90,
+      "duration_sec": 120,
+      "severity": "warning",
+      "enabled": 1,
+      "created_at": 1796489574365,
+      "updated_at": 1796489574365
+    },
+    {
+      "id": "default-swap",
+      "metric": "swap_used_pct",
+      "comparator": ">=",
+      "threshold": 80,
+      "duration_sec": 300,
+      "severity": "warning",
+      "enabled": 1,
+      "created_at": 1796489574374,
+      "updated_at": 1796489574374
+    },
+    {
+      "id": "default-temp",
+      "metric": "temp_c",
+      "comparator": ">=",
+      "threshold": 75,
+      "duration_sec": 60,
+      "severity": "critical",
+      "enabled": 1,
+      "created_at": 1796489574365,
+      "updated_at": 1796489574365
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "data": [
+    {
+      "ts": 1,
+      "level": "info",
+      "source": "nginx.service",
+      "message": "started with token=[REDACTED]"
+    },
+    {
+      "ts": 2,
+      "level": "error",
+      "source": "nginx.service",
+      "message": "boom"
+    }
+  ]
+}

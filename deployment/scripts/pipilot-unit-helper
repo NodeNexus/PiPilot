@@ -1,0 +1,80 @@
+#!/usr/bin/env bash
+# pipilot-unit-helper — the ONLY privileged code path used for PiPilot native deployments.
+# Installed root:root 0755 at /usr/local/lib/pipilot/pipilot-unit-helper. It is never run
+# by the agent directly (no sudo): the agent starts the root oneshot template units
+#   pipilot-unit-install@<name>.service / pipilot-unit-remove@<name>.service /
+#   pipilot-unit-snapshot@<name>.service
+# through the polkit rule that lets user `pipilot` start pipilot-* units.
+#
+# Commands:
+#   install <pipilot-NAME.service>   validate staged unit, copy to /etc/systemd/system, enable --now
+#   remove  <pipilot-NAME.service>   stop, disable and delete a unit previously installed by this helper
+#   snapshot-state <pipilot-NAME.service>  copy the unit's DynamicUser state dir into PiPilot's backup staging
+#
+# Safety: only units named pipilot-*.service, only from the fixed staging path,
+# only with the "# managed-by: pipilot" marker, DynamicUser=yes, and an allow-list
+# of [Service] directives (no User=/Group=, no '+'/'!' privileged Exec prefixes,
+# no capability grants). Never touches any other unit.
+set -euo pipefail
+umask 022
+
+STAGING_ROOT=/var/lib/pipilot/native
+BACKUP_STAGING=/var/lib/pipilot/backups/native-staging
+UNIT_DIR=/etc/systemd/system
+
+die() { echo "pipilot-unit-helper: $*" >&2; exit 2; }
+
+[[ $# -eq 2 ]] || die "usage: $0 install|remove|snapshot-state pipilot-NAME.service"
+CMD="$1"; UNIT="$2"
+[[ "$UNIT" =~ ^pipilot-([a-z][a-z0-9-]{1,30})\.service$ ]] || die "invalid unit name"
+NAME="${BASH_REMATCH[1]}"
+[[ "$NAME" != "agent" && "$NAME" != unit-* ]] || die "refusing to manage PiPilot's own units"
+
+validate_unit() {
+  local f="$1"
+  [[ -f "$f" && ! -L "$f" ]] || die "staged unit missing"
+  [[ "$(stat -c %U "$f")" == "pipilot" ]] || die "staged unit not owned by pipilot"
+  head -1 "$f" | grep -qx '# managed-by: pipilot' || die "missing managed-by marker"
+  grep -qx 'DynamicUser=yes' "$f" || die "DynamicUser=yes required"
+  grep -qx "StateDirectory=pipilot-$NAME" "$f" || die "StateDirectory mismatch"
+  grep -qE '^(User|Group|SupplementaryGroups|AmbientCapabilities|CapabilityBoundingSet|PermissionsStartOnly|RootDirectory|ReadWritePaths|DeviceAllow)=' "$f" && die "forbidden directive"
+  grep -qE '^Exec[A-Za-z]*=[+!@-]' "$f" && die "privileged exec prefix not allowed"
+  # Allow-list: every non-empty, non-comment line must be a section header or a known directive.
+  local bad
+  bad="$(grep -vE '^(#.*|\[(Unit|Service|Install)\]|)$' "$f" | grep -vE '^(Description|After|Wants|Type|DynamicUser|StateDirectory|WorkingDirectory|BindReadOnlyPaths|Environment|ExecStartPre|ExecStart|Restart|RestartSec|MemoryMax|MemorySwapMax|CPUQuota|TasksMax|NoNewPrivileges|ProtectSystem|ProtectHome|PrivateTmp|PrivateDevices|ProtectKernelTunables|ProtectKernelModules|ProtectControlGroups|RestrictSUIDSGID|LockPersonality|RestrictAddressFamilies|WantedBy)=' || true)"
+  [[ -z "$bad" ]] || die "directive not allowed: $(echo "$bad" | head -1)"
+  grep -qx "BindReadOnlyPaths=$STAGING_ROOT/$NAME/app:/opt/app" "$f" || die "unexpected bind path"
+}
+
+case "$CMD" in
+  install)
+    SRC="$STAGING_ROOT/$NAME/$UNIT"
+    validate_unit "$SRC"
+    if [[ -e "$UNIT_DIR/$UNIT" ]] && ! head -1 "$UNIT_DIR/$UNIT" | grep -qx '# managed-by: pipilot'; then
+      die "$UNIT exists and was not installed by PiPilot"
+    fi
+    install -m 0644 -o root -g root "$SRC" "$UNIT_DIR/$UNIT"
+    systemctl daemon-reload
+    systemctl enable "$UNIT" >/dev/null
+    systemctl restart "$UNIT"
+    echo "installed $UNIT"
+    ;;
+  remove)
+    [[ -e "$UNIT_DIR/$UNIT" ]] || { echo "not installed"; exit 0; }
+    head -1 "$UNIT_DIR/$UNIT" | grep -qx '# managed-by: pipilot' || die "$UNIT was not installed by PiPilot"
+    systemctl disable --now "$UNIT" >/dev/null 2>&1 || true
+    rm -f "$UNIT_DIR/$UNIT"
+    systemctl daemon-reload
+    echo "removed $UNIT"
+    ;;
+  snapshot-state)
+    SRC_STATE="/var/lib/private/pipilot-$NAME"
+    [[ -d "$SRC_STATE" ]] || die "no state directory"
+    DEST="$BACKUP_STAGING/$NAME-$(date +%Y%m%d%H%M%S)"
+    mkdir -p "$BACKUP_STAGING"
+    cp -a --no-preserve=ownership "$SRC_STATE" "$DEST"
+    chown -R pipilot:pipilot "$DEST"
+    echo "$DEST"
+    ;;
+  *) die "unknown command" ;;
+esac

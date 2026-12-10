@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "data": {
+    "id": "63de0530-4c37-45e1-bd49-2366baa34ed5",
+    "kind": "backup.create",
+    "status": "succeeded",
+    "idempotency_key": null,
+    "payload": {
+      "kind": "database",
+      "deploymentId": null,
+      "label": "manual"
+    },
+    "result": {
+      "backupId": "8fafd251-f363-40e6-96fa-fca1e333715e",
+      "sizeBytes": 294912,
+      "files": 1
+    },
+    "error": null,
+    "attempts": 1,
+    "max_attempts": 1,
+    "run_after": 1796489574901,
+    "created_by": "2c2448ed-bb5c-4eaf-a61d-272f49f5add6",
+    "created_at": 1796489574901,
+    "started_at": 1796489574904,
+    "finished_at": 1796489574932
+  }
+}

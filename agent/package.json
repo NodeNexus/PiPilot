@@ -1,0 +1,31 @@
+{
+  "name": "@pipilot/agent",
+  "version": "0.1.0",
+  "description": "PiPilot AI Raspberry Pi management agent",
+  "type": "module",
+  "private": true,
+  "main": "src/index.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "PIPILOT_ENV=development node --watch src/index.js",
+    "test": "node --test --test-concurrency=1 \"tests/**/*.test.js\"",
+    "migrate": "node src/database/cli.js migrate",
+    "pair": "node src/auth/cli.js pair",
+    "openapi": "node scripts/export-openapi.js"
+  },
+  "dependencies": {
+    "@fastify/rate-limit": "^11.3.0",
+    "@fastify/swagger": "^9.9.5",
+    "@fastify/websocket": "^11.3.8",
+    "better-sqlite3": "^13.2.0",
+    "fastify": "^5.12.8",
+    "pino": "^10.4.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "ws": "^8.23.1"
+  }
+}

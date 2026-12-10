@@ -1,0 +1,29 @@
+{
+  "ok": true,
+  "data": {
+    "device": {
+      "id": "8d2f16e7-be4b-4f9e-81c9-ccb7790702bf",
+      "name": "Pixel 9",
+      "role": "operator",
+      "capabilities": [
+        "system:read",
+        "services:read",
+        "docker:read",
+        "logs:read",
+        "deployments:read",
+        "backups:read",
+        "notifications:read",
+        "services:control",
+        "docker:control",
+        "files:read",
+        "ai:use",
+        "deployments:approve",
+        "backups:create"
+      ]
+    },
+    "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJwaXBpbG90IiwidHlwIjoiYWNjZXNzIiwic3ViIjoiOGQyZjE2ZTctYmU0Yi00ZjllLTgxYzktY2NiNzc5MDcwMmJmIiwic2lkIjoiYzA4MGE0NjEtOTRmZi00MGQ0LWFmMmYtZTdkZTRmNjYwYzAwIiwicm9sZSI6Im9wZXJhdG9yIiwiaWF0IjoxNzk2NDg5NTc0LCJleHAiOjE3OTY0OTA0NzQsImp0aSI6ImZiZGFhOGI2LTVkMmItNDcxNS04NTA4LTg1NmMyMmM2ZmVjMSJ9.uvHw0n_zcbsWy1MnO6KaZpxsHI50xgAYdRPGSBqfJbo",
+    "accessTokenExpiresIn": 900,
+    "refreshToken": "c080a461-94ff-40d4-af2f-e7de4f660c00.AYQ_GzDl2bFO-ng6CPKWdEzseYvyBP17gCXpw36aNSQ",
+    "refreshTokenExpiresAt": 1799081574668
+  }
+}

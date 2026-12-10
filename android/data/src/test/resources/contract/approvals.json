@@ -1,0 +1,33 @@
+{
+  "ok": true,
+  "data": [
+    {
+      "id": "2c6b75e5-f08f-403f-8f89-1b8287d65702",
+      "task_id": null,
+      "deployment_id": "56b2521c-608d-4384-b55c-07ee770ece5c",
+      "subject": "deployment.execute",
+      "plan_hash": "4741aad0b814c6c057b527ef9f5e2b7ca42de9fd1a74b58697fcb1cf879dacb4",
+      "status": "pending",
+      "requested_at": 1796489574872,
+      "expires_at": 1796491374872,
+      "decided_at": null,
+      "decided_by": null,
+      "reason": null,
+      "summary": {
+        "title": "Deploy Minecraft Java Edition server 1.21.4",
+        "name": "minecraft",
+        "engine": "docker",
+        "version": "1.21.4",
+        "memoryMb": 2560,
+        "ports": "Reachable from your LAN and tailnet on ports 25565"
+      },
+      "requested_by": "ai",
+      "target_id": null,
+      "requiredCapability": "deployments:approve",
+      "signing": {
+        "approve": "pipilot-approval:v1:2c6b75e5-f08f-403f-8f89-1b8287d65702:4741aad0b814c6c057b527ef9f5e2b7ca42de9fd1a74b58697fcb1cf879dacb4:approve",
+        "reject": "pipilot-approval:v1:2c6b75e5-f08f-403f-8f89-1b8287d65702:4741aad0b814c6c057b527ef9f5e2b7ca42de9fd1a74b58697fcb1cf879dacb4:reject"
+      }
+    }
+  ]
+}

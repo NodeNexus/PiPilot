@@ -1,0 +1,15 @@
+// polkit rule: lets the unprivileged `pipilot` user start/stop/restart ONLY
+// units whose names start with "pipilot-" (units PiPilot itself creates), plus
+// any units the owner explicitly adds to EXTRA_UNITS below.
+// It does NOT grant enable/disable (org.freedesktop.systemd1.manage-unit-files
+// carries no unit name, so it cannot be scoped safely).
+// Install: /etc/polkit-1/rules.d/60-pipilot.rules (root:root 0644)
+polkit.addRule(function (action, subject) {
+  if (action.id !== "org.freedesktop.systemd1.manage-units" || subject.user !== "pipilot") return polkit.Result.NOT_HANDLED;
+  var unit = action.lookup("unit") || "";
+  var verb = action.lookup("verb") || "";
+  var EXTRA_UNITS = []; // e.g. ["nginx.service"] — never add UniStick.Co units unless you mean it
+  if (["start", "stop", "restart"].indexOf(verb) < 0) return polkit.Result.NOT_HANDLED;
+  if (/^pipilot-[A-Za-z0-9_.@-]+\.service$/.test(unit) || EXTRA_UNITS.indexOf(unit) >= 0) return polkit.Result.YES;
+  return polkit.Result.NOT_HANDLED;
+});

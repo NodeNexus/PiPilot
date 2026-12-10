@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "data": {
+    "backupId": "8fafd251-f363-40e6-96fa-fca1e333715e",
+    "kind": "database",
+    "manifestSha256": "a2065286c6ae5c6d8ed06bae3b8086e9a73c9ff29a4fae8157b187b86bfa3441",
+    "fileCount": 1,
+    "sizeBytes": 294912,
+    "target": "C:\\Users\\VNAV-PC\\AppData\\Local\\Temp\\pipilot-test-AibjRE\\pipilot.db (swapped in on next agent start; current DB kept as .pre-restore)",
+    "steps": [
+      "Copy to isolated staging and verify hashes",
+      "Stage as pipilot.db.restore-pending",
+      "Agent swaps it in at next restart, keeping the current DB"
+    ],
+    "overwrites": false
+  }
+}

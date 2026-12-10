@@ -1,0 +1,23 @@
+{
+  "ok": true,
+  "data": {
+    "id": "63de0530-4c37-45e1-bd49-2366baa34ed5",
+    "kind": "backup.create",
+    "status": "queued",
+    "idempotency_key": null,
+    "payload": {
+      "kind": "database",
+      "deploymentId": null,
+      "label": "manual"
+    },
+    "result": null,
+    "error": null,
+    "attempts": 0,
+    "max_attempts": 1,
+    "run_after": 1796489574901,
+    "created_by": "2c2448ed-bb5c-4eaf-a61d-272f49f5add6",
+    "created_at": 1796489574901,
+    "started_at": null,
+    "finished_at": null
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "ok": false,
+  "error": {
+    "code": "UNAUTHORIZED",
+    "message": "Invalid or missing access token",
+    "requestId": "573937f9-7dd3-427c-a731-45b6f3b31191"
+  }
+}

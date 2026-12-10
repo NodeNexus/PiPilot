@@ -1,0 +1,8 @@
+#!/bin/bash
+# Creates a single-use PiPilot pairing code on the console.
+# Usage: sudo pipilot-pair [owner|operator|viewer]
+set -euo pipefail
+ROLE="${1:-owner}"
+case "$ROLE" in owner|operator|viewer) ;; *) echo "Usage: sudo pipilot-pair [owner|operator|viewer]" >&2; exit 2 ;; esac
+if [ "$(id -u)" -ne 0 ]; then echo "Run with sudo (the code is created as the pipilot user)." >&2; exit 1; fi
+exec sudo -u pipilot PIPILOT_CONFIG=/etc/pipilot/config.json /usr/bin/env node /opt/pipilot/agent/src/auth/cli.js pair --role "$ROLE"

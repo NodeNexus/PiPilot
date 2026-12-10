@@ -1,0 +1,8 @@
+{
+  "ok": false,
+  "error": {
+    "code": "UNAVAILABLE",
+    "message": "Docker is not reachable (ENOENT)",
+    "requestId": "072b53ce-e2ca-4937-ac60-15195cd75eaf"
+  }
+}
