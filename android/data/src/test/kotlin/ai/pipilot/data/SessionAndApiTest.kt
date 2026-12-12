@@ -132,6 +132,36 @@ class SessionAndApiTest {
         assertEquals(1, refreshCalls.get())
     }
 
+    /** Exceptions that escape onto a thread of their own (an Android app would crash here). */
+    private fun <T> collectingUncaught(block: () -> T): Pair<Result<T>, List<Throwable>> {
+        val uncaught = java.util.Collections.synchronizedList(mutableListOf<Throwable>())
+        val previous = Thread.getDefaultUncaughtExceptionHandler()
+        Thread.setDefaultUncaughtExceptionHandler { _, e -> uncaught += e }
+        try {
+            val result = runCatching(block)
+            Thread.sleep(400) // let any worker thread die loudly
+            return result to uncaught.toList()
+        } finally { Thread.setDefaultUncaughtExceptionHandler(previous) }
+    }
+
+    @Test fun unreachablePiWithExpiredTokenIsAnErrorNotACrash() {
+        seed("stale-token", expiresIn = -5_000) // expired: the interceptor must refresh first
+        server.close()                          // the Pi is now unreachable
+        val (result, uncaught) = collectingUncaught { runBlocking { repos.system.snapshot() } }
+        val err = result.exceptionOrNull()
+        assertTrue("expected a network ApiException, got $err", err is ApiException && err.isNetwork)
+        assertTrue("must not crash the app: $uncaught", uncaught.isEmpty())
+        assertNotNull("tokens stay stored", store.value)
+    }
+
+    @Test fun agentErrorDuringRefreshIsAnErrorNotACrash() {
+        seed("stale-token", expiresIn = -5_000)
+        refreshStatus = 502 // Tailscale Serve answers 502 while the agent is down
+        val (result, uncaught) = collectingUncaught { runBlocking { repos.system.snapshot() } }
+        assertTrue("expected ApiException, got ${result.exceptionOrNull()}", result.exceptionOrNull() is ApiException)
+        assertTrue("must not crash the app: $uncaught", uncaught.isEmpty())
+    }
+
     @Test fun failedRefreshNeverSignsTheUserOut() = runBlocking {
         seed("stale-token")
         refreshStatus = 401

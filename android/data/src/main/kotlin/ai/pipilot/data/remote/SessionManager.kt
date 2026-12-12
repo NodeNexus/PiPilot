@@ -129,7 +129,15 @@ class SessionManager(
         if (original.url.encodedPath.endsWith("/auth/pair") || original.url.encodedPath.endsWith("/auth/refresh") || original.url.encodedPath.endsWith("/health")) {
             return@Interceptor chain.proceed(original.newBuilder().header("X-Request-Id", UUID.randomUUID().toString()).build())
         }
-        val token = runBlocking { accessToken() }
+        // An OkHttp interceptor may throw only IOException: anything else is re-thrown on OkHttp's own thread and kills
+        // the app. An unreachable Pi (or a 5xx/garbled reply to the refresh) must surface as a normal network failure.
+        val token = try {
+            runBlocking { accessToken() }
+        } catch (e: IOException) {
+            throw e
+        } catch (e: Exception) {
+            throw IOException(e.message ?: "Could not refresh the session", e)
+        }
         val b = original.newBuilder().header("X-Request-Id", UUID.randomUUID().toString())
         if (token != null) b.header("Authorization", "Bearer $token")
         chain.proceed(b.build())

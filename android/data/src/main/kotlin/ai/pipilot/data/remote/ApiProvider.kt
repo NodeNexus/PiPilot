@@ -60,7 +60,8 @@ suspend fun <T> unwrapWithMeta(block: suspend () -> Envelope<T>): Pair<T, JsonOb
     } catch (e: ApiException) {
         throw e
     } catch (e: IOException) {
-        throw ApiException.network(e)
+        // The session interceptor wraps its ApiException in an IOException so OkHttp does not crash the app.
+        throw (e.cause as? ApiException) ?: ApiException.network(e)
     } catch (e: kotlinx.serialization.SerializationException) {
         throw ApiException(200, "BAD_RESPONSE", "Unexpected response from the agent: ${e.message?.take(160)}")
     }
