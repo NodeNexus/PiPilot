@@ -4,6 +4,10 @@ An Android console for managing a home Raspberry Pi privately over Tailscale. It
 that can inspect the host and **propose** changes. Every change is executed only after a human
 approves it with a biometric-bound signature on a paired phone.
 
+**[Try the approval in your browser](https://nodenexus.github.io/PiPilot/)**
+
+[![A plan of the assistant waits for the fingerprint, with the answers of the agent below](https://nodenexus.github.io/PiPilot/preview.png)](https://nodenexus.github.io/PiPilot/)
+
 > **Status:** in daily use on my own Raspberry Pi 4 since December 2026. Built for my home setup and
 > shared in case it is useful to someone else.
 
