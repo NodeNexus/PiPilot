@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PiPilot by Vaishnav Balpande</title>
+<meta name="description" content="Look after a Raspberry Pi from your Android phone. An AI assistant may suggest changes, but nothing runs until your fingerprint approves it.">
+<link rel="canonical" href="https://nodenexus.github.io/PiPilot/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PiPilot by Vaishnav Balpande">
+<meta property="og:description" content="Look after a Raspberry Pi from your Android phone. An AI assistant may suggest changes, but nothing runs until your fingerprint approves it.">
+<meta property="og:url" content="https://nodenexus.github.io/PiPilot/">
+<meta property="og:image" content="https://nodenexus.github.io/PiPilot/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400..600&amp;family=Google+Sans+Code:wght@400&amp;display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top wrap">
+<a class="me" href="https://projectsbyvaish.onrender.com"><img src="favicon.svg" alt="" width="34" height="34"><span>Vaishnav Balpande</span></a>
+<nav aria-label="Main"><a class="pill" href="../NodeNexus/">All projects</a><a class="pill dark" href="https://github.com/NodeNexus/PiPilot">GitHub</a></nav>
+</header>
+<main id="main">
+<div class="hero wrap"><h1>PiPilot</h1><p class="lead">Look after a Raspberry Pi from your Android phone. An AI assistant may suggest changes, but nothing runs until your fingerprint approves it.</p><div class="actions"><a class="pill dark" href="https://github.com/NodeNexus/PiPilot">See the code</a><a class="pill" href="#build">Run it yourself</a></div></div>
+<section class="demo wrap" id="demo" aria-label="Demo">
+<div class="scene"><div id="stage"></div></div>
+<div class="world"><h2>Approve a change, or try to get around it</h2><p class="about">A model of the approval in PiPilot, with the same checks and the same answers. No real Raspberry Pi is connected.</p><div id="controls"></div><div id="outputs"></div><footer><p class="about">Time runs 60 times faster here, so the 30 minutes of a request pass in 30 seconds.</p><button class="pill" id="pause" type="button">Pause</button></footer></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>What it does</h2></div>
+<div><ul class="lines"><li>Shows how the Pi is doing: processor, memory, temperature, disks, network and processes, live and for the past week.</li><li>Restarts and watches services, PM2 apps and Docker containers. Services that were there before are only watched, never touched.</li><li>Installs Minecraft, Gitea, Uptime Kuma, Node-RED, Nginx or any Docker image, with a check of memory, disk and ports first and a way back afterwards.</li><li>Makes a backup every day, checks it, and restores it in steps you approve.</li><li>Has an AI assistant with 26 fixed tools and no shell. It works with any OpenAI-compatible provider.</li><li>Is reachable only inside your own Tailscale network.</li></ul></div>
+</section>
+<section class="part wrap" id="build">
+<div class="side"><h2>Run it</h2></div>
+<div><ol class="steps"><li><div>You need a Raspberry Pi with a 64-bit system and Node.js 22, and <a href="https://tailscale.com">Tailscale</a> on the Pi and on the phone.</div></li><li><div><p>On the Pi, look at every step first, then install:</p>
+<pre tabindex="0"><code>git clone https://github.com/NodeNexus/PiPilot.git ~/pipilot-ai &amp;&amp; cd ~/pipilot-ai
+sudo ./deployment/scripts/install.sh --dry-run
+sudo ./deployment/scripts/install.sh --tailscale-serve</code></pre>
+</div></li><li><div>Install the APK from the <a href="https://github.com/NodeNexus/PiPilot/releases/latest">latest release</a> on your phone.</div></li><li><div>Run <code>sudo pipilot-pair owner</code> on the Pi and type the code into the app.</div></li></ol></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>How a change is approved</h2></div>
+<div><div class="text"><p>The assistant, a deployment or a restore first becomes a request with the exact steps in it. The phone shows it and asks for your fingerprint. Only then does the key in the phone's secure storage sign that one request. The Pi checks the signature and does what was signed, nothing else.</p></div></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>What it is made of</h2></div>
+<div><div class="panel"><table class="data" role="table"><thead><tr role="row"><th scope="col" role="columnheader">Part</th><th scope="col" role="columnheader">Made with</th><th scope="col" role="columnheader">Job</th></tr></thead><tbody><tr role="row"><td role="cell">Android app</td><td role="cell">Kotlin, Jetpack Compose</td><td role="cell">shows, asks and signs</td></tr><tr role="row"><td role="cell">Agent on the Pi</td><td role="cell">Node.js, Fastify, SQLite</td><td role="cell">measures, checks signatures and does the work</td></tr><tr role="row"><td role="cell">Helper with root rights</td><td role="cell">a short script with a fixed list of actions</td><td role="cell">the few things that need root</td></tr></tbody></table></div></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>Good to know</h2></div>
+<div><ul class="lines"><li>Built for one home. It was made for my own setup and is shared in case it helps someone else.</li><li>You bring your own key for the AI provider. It stays on the Pi.</li></ul></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>Tested</h2></div>
+<div><div class="text"><p>The agent passes 173 tests and the data part of the app 27. It has been in daily use on one Raspberry Pi 4 since December 2026.</p></div><pre tabindex="0"><code>cd agent &amp;&amp; npm install &amp;&amp; npm test</code></pre></div>
+</section>
+</main>
+<footer class="end wrap">
+<a class="next" href="../SSCODAA/"><span>Next project</span><b>Smart shopping cart</b></a>
+<p class="base"><a href="https://projectsbyvaish.onrender.com">Portfolio</a><a href="../NodeNexus/">All projects</a><a href="https://github.com/NodeNexus">GitHub</a></p>
+</footer>
+<script>if (new URLSearchParams(location.search).has('shot')) document.documentElement.classList.add('shot');</script>
+<script type="module">import sim from './sims/pipilot.js'; import { run } from './kit.js'; run(sim);</script>
+</body>
+</html>
